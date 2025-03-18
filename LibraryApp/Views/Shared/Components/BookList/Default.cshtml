@@ -1,0 +1,18 @@
+﻿@using EntitiyLayer.Concrete
+@model List<Book>
+<section id="populer-kitaplar" class="mb-5">
+    <h2 class="texts">Popüler Kitaplar</h2>
+    <div class="row scrollable-container">
+        @foreach (var item in Model)
+        {
+            <div class="book-card">
+                <img src="@item.ImgUrl" alt="Kitap 1" class="img-fluid book-image">
+                <h3 class="texts book-title">@item.Title</h3>
+                <p class="book-author">Yazar: @item.Author</p>
+                <button class="borrow-btn"><a href="@Url.Action("Index", "Book")">incele</a></button>
+            </div>
+            
+        }
+        <!-- Diğer popüler kitaplar buraya eklenebilir -->
+    </div>
+</section>

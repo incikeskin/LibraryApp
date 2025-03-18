@@ -1,0 +1,355 @@
+/* Playfair Display fontunu kullanmak için CSS sınıfı */
+.playfair-display-header {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 700; /* Kalın yazı */
+    font-style: normal;
+}
+
+/* Eğer normal ağırlık istiyorsan, font-weight'i 400 yapabilirsin */
+.playfair-display-body {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 400; /* Normal ağırlık */
+    font-style: normal;
+}
+
+
+.dancing-script-body {
+    font-family: "Dancing Script", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+  }
+body {
+    background-color: black;
+    
+    
+}
+
+
+.custom-navbar {
+    background: linear-gradient(to right, #3B1209, #5a1d12); /* Yumuşak renk geçişi */
+    min-height: 5rem;
+    padding: 1rem 2rem; /* Daha dengeli iç boşluk */
+    position: sticky; /* Sayfanın üst kısmına sabitler */
+    top: 0; /* Sayfa kaydırıldıkça navbar en üstte kalsın */
+    width: 100%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Hafif gölge efekti */
+    z-index: 100;
+    margin-top: 20px; /* Üst boşluk miktarını ayarlayın */
+}
+ /*@keyframes backgroundColorChange {
+    0% {
+        background-color: #3B1209; 
+    }
+    50% {
+        background-color: #47160B; 
+    }
+    100% {
+        background-color: #3B1209; 
+    } }
+*/
+/*.custom-navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: -1;
+}  */
+
+.nav-item {
+    padding-left: 1.2rem;
+}
+.custom-navbar .navbar-nav .nav-link {
+    color: rgb(220, 200, 150) !important; /* Yazı rengini beyaz yap */
+}
+.custom-navbar .logo_text {
+    color: rgb(220, 200, 150);
+}
+
+.navbar-nav .nav-link:hover {
+    color: rgb(219, 210, 193);  /* Hover rengini zorla uygula */
+    font-size: 1.2rem; /* Yazıyı büyüt */
+    transition: all 0.3s ease-in-out; /* Yumuşak geçiş efekti */
+}
+
+
+.custom-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('lib_img6.jpg'); 
+
+    background-size: cover;
+    background-position: center;
+    color: white; /* Yazı rengini beyaz yap */
+    text-align: center;
+    margin: 3rem;
+    padding: 6.5rem 0; /* Header yüksekliği */
+}
+
+.custom-header .text-center{
+    margin: 1.2rem;
+    padding: 1.2rem;
+}
+
+.custom-header .header_text {
+    color: rgb(220, 200, 150);
+}
+
+.typing {
+    font-size: 2rem;
+    font-weight: bold;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #000; /* Klavye efektini oluşturmak için */
+    width: 0;
+    animation: typing 5s steps(50) 1s forwards, blink 0.75s step-end infinite;
+}
+
+.nav_icons {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+main  {
+    background: linear-gradient(to right, #3B1209, #5a1d12);
+    margin: 2rem;
+}
+
+.container-fluid .texts {
+    color:rgb(220, 200, 150);
+}
+
+/* Arama butonunun sol köşesini yuvarlayalım */
+.custom-search-btn  {
+    border-color: rgb(220, 200, 150);
+    border-radius: 25px 0 0 25px; /* Sadece sol köşe yuvarlanacak */
+    background-color: rgb(220, 200, 150);
+    color: black;
+}
+.custom-filter-btn {
+    border-color: rgb(220, 200, 150);
+    border-radius: 25px 0 0 25px; /* Sadece sol köşe yuvarlanacak */
+    background-color: rgb(220, 200, 150);
+    color: black;
+}
+.custom-search-btn:hover {
+    border-color: rgb(219, 210, 193);
+    background-color: rgb(219, 210, 193);
+    color: rgb(46, 6, 6);
+}
+.custom-filter-btn:hover {
+    border-color: rgb(219, 210, 193);
+    background-color: rgb(219, 210, 193);
+    color: rgb(46, 6, 6);
+}
+.form1 {
+    border-radius: 25px;
+}
+
+/* Filtrele butonunun sağ köşesini yuvarlayalım */
+.custom-filter-btn {
+    border-radius: 0 25px 25px 0; /* Sadece sağ köşe yuvarlanacak */
+}
+
+#populer-kitaplar {
+    width: 100%; /* Tam genişlik */
+    padding: 2rem; /* Kenarlardan boşluk */
+    margin-top: 1rem;
+    box-sizing: border-box; /* Padding dahil genişlik hesaplama */
+}
+
+    #populer-kitaplar .row {
+        display: flex;
+        flex-wrap: wrap; /* Flexbox kullanarak satırları sarmaya izin veriyoruz */
+        gap: 2.5rem; /* Kitap kutucukları arasındaki boşluk */
+        justify-content: center; /* Kitapları ortalıyoruz */
+        max-width: 75rem; /* Yaklaşık 1200px */
+        margin: 0 auto; /* Ortalamak için */
+    }
+
+.book-card {
+    background-color: rgb(224, 211, 180);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: calc(30% - 3rem); /* Bir satırda 3 kitap olacak şekilde genişlik */
+    padding: 2rem;
+    margin: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+
+.book-card:hover {
+    transform: translateY(-5px); /* Hover efekti */
+}
+
+.book-image {
+    max-width: 8rem; /* Resmin maksimum genişliği 10rem olacak şekilde ayarlandı */
+    height: auto; /* Yüksekliği otomatik olarak ayarlanacak */
+    border-radius: 4px;
+    object-fit: cover; /* Resmin kutuya sığdırılırken kesilmesini sağlar */
+}
+
+.book-card .book-title {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    color: #000000;
+}
+
+.book-author {
+    font-size: 1rem;
+    color: #3B1209;
+    margin: 0.5rem 0;
+}
+
+.book-description {
+    font-size: 0.9rem;
+    color: #3B1209;
+    margin-bottom: 1rem;
+}
+
+/* Butonun alt kısma sabitlenmesi için */
+.borrow-btn {
+    padding: 0.5rem 1rem;
+    background-color: #3B1209;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: auto; /* Butonu en alta it */
+}
+
+.borrow-btn:hover {
+    background-color: rgb(220, 200, 150);
+    color: #3B1209;
+}
+.borrow-btn a {
+    text-decoration: none; /* Bağlantı altını çizen çizgiyi kaldırır */
+    color: rgb(224, 211, 180); /* Yazı rengini siyah yapar */
+    white-space: nowrap; /* Yazının alt satıra inmesini engeller */
+
+    }
+.borrow-btn a:hover {
+    color:black;
+}
+
+
+    @media (max-width: 992px) { /* Tablet görünümü: 2 kitap */
+        .book-card {
+        width: calc(50% - 1.5rem); /* 2 kitap olacak şekilde genişlik */
+    }
+}
+
+@media (max-width: 600px) { /* Mobil görünümü: 1 kitap */
+    .book-card {
+        width: 100%; /* Sadece 1 kitap olacak şekilde genişlik */
+    }
+}
+.duyuru-sss {
+    color:rgb(220, 200, 150);
+}
+
+.card-body {
+    background-color: rgb(219, 210, 193);
+}
+
+/* Footer Genel Stil */
+#footer {
+    background-color: rgb(220, 200, 150);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Footer Left */
+.footer-left h3 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.footer-left p {
+    font-size: 1rem;
+}
+
+/* Footer Middle */
+.footer-middle ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-middle ul li {
+    margin: 10px 0;
+}
+
+.footer-middle ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.footer-middle ul li a:hover {
+    color: #4CAF50;
+}
+
+/* Footer Right */
+.footer-right {
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+.social-icons li {
+    margin: 0 10px;
+}
+
+.social-icons .social-icon img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s;
+}
+
+.social-icons .social-icon:hover img {
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+

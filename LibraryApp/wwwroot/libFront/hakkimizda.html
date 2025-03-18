@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .custom-navbar {
+            background: linear-gradient(to right, #3B1209, #5a1d12);
+            /* Yumuşak renk geçişi */
+            min-height: 5rem;
+            padding: 1rem 2rem;
+            /* Daha dengeli iç boşluk */
+            position: sticky;
+            /* Sayfanın üst kısmına sabitler */
+            top: 0;
+            /* Sayfa kaydırıldıkça navbar en üstte kalsın */
+            width: 100%;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            /* Hafif gölge efekti */
+            z-index: 100;
+            margin-top: 20px;
+            /* Üst boşluk miktarını ayarlayın */
+        }
+
+        .playfair-display-header {
+            font-family: "Playfair Display", serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            /* Kalın yazı */
+            font-style: normal;
+        }
+
+        /* Eğer normal ağırlık istiyorsan, font-weight'i 400 yapabilirsin */
+        .playfair-display-body {
+
+            font-optical-sizing: auto;
+            font-weight: 400;
+            /* Normal ağırlık */
+            font-style: normal;
+        }
+
+        .text {
+            color: rgb(220, 200, 150);
+        }
+
+        body {
+            background-color: rgb(220, 200, 150);
+        }
+    </style>
+</head>
+
+<body class="playfair-display-header">
+    <nav class="custom-navbar">
+        <h1 class="text">Hakkımızda</h1>
+    </nav>
+    <div class="container mt-5">
+        <div class="card shadow-sm p-4">
+
+            <p>
+                Kütüphane Otomasyon Sistemimiz, kullanıcıların kitapları kolayca bulmasını, ödünç almasını
+                ve iade etmesini sağlayan modern bir platform sunmaktadır. Amacımız, kullanıcı dostu bir
+                sistem ile kütüphane süreçlerini daha verimli hale getirmektir.
+            </p>
+            <h4>Vizyonumuz</h4>
+            <p>
+                Teknolojiyi kullanarak kütüphane hizmetlerini herkes için daha erişilebilir ve pratik hale getirmek.
+            </p>
+            <h4>Misyonumuz</h4>
+            <p>
+                Kitapseverlerin ve araştırmacıların bilgiye ulaşmasını kolaylaştıran, güvenilir ve yenilikçi bir
+                kütüphane yönetim sistemi sunmak.
+            </p>
+            <h4>İletişim</h4>
+            <p>
+                📍 Adres: Örnek Mahallesi, Kütüphane Sokak No:10, Konya<br>
+                📧 E-posta: info@kutuphaneotomasyon.com<br>
+                📞 Telefon: +90 555 111 22 33
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

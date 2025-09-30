@@ -92,9 +92,14 @@ namespace DataAccessLayer.Migrations
                     b.Property<DateTime>("ReturnTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("WriterID")
+                        .HasColumnType("int");
+
                     b.HasKey("BookLoanId");
 
                     b.HasIndex("BookId");
+
+                    b.HasIndex("WriterID");
 
                     b.ToTable("BookLoans");
                 });
@@ -134,15 +139,68 @@ namespace DataAccessLayer.Migrations
                     b.ToTable("Categorys");
                 });
 
+            modelBuilder.Entity("EntitiyLayer.Concrete.Comment", b =>
+                {
+                    b.Property<int>("CommentID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("BookReviewID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Report")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("WriterID")
+                        .HasColumnType("int");
+
+                    b.HasKey("CommentID");
+
+                    b.HasIndex("BookReviewID");
+
+                    b.HasIndex("WriterID");
+
+                    b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("EntitiyLayer.Concrete.Writers", b =>
+                {
+                    b.Property<int>("WriterID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("EMail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("WriterID");
+
+                    b.ToTable("Writerses");
+                });
+
             modelBuilder.Entity("EntitiyLayer.Concrete.Book", b =>
                 {
-                    b.HasOne("EntitiyLayer.Concrete.Category", "Cateory")
+                    b.HasOne("EntitiyLayer.Concrete.Category", "Category")
                         .WithMany("Books")
                         .HasForeignKey("CategoryID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Cateory");
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("EntitiyLayer.Concrete.BookLoan", b =>
@@ -153,7 +211,15 @@ namespace DataAccessLayer.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("EntitiyLayer.Concrete.Writers", "Writer")
+                        .WithMany()
+                        .HasForeignKey("WriterID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Book");
+
+                    b.Navigation("Writer");
                 });
 
             modelBuilder.Entity("EntitiyLayer.Concrete.BookReview", b =>
@@ -165,6 +231,30 @@ namespace DataAccessLayer.Migrations
                         .IsRequired();
 
                     b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("EntitiyLayer.Concrete.Comment", b =>
+                {
+                    b.HasOne("EntitiyLayer.Concrete.BookReview", "BookReview")
+                        .WithMany("Comments")
+                        .HasForeignKey("BookReviewID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EntitiyLayer.Concrete.Writers", "Writer")
+                        .WithMany()
+                        .HasForeignKey("WriterID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BookReview");
+
+                    b.Navigation("Writer");
+                });
+
+            modelBuilder.Entity("EntitiyLayer.Concrete.BookReview", b =>
+                {
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("EntitiyLayer.Concrete.Category", b =>

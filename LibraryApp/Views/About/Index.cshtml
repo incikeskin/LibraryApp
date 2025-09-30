@@ -58,6 +58,80 @@
         body {
             background-color: rgb(220, 200, 150);
         }
+
+        /* Footer Genel Stil */
+        #footer {
+            margin-top: 2rem;
+            background-color: #3B1209;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer Left */
+        .footer-left h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .footer-left p {
+            font-size: 1rem;
+        }
+
+        /* Footer Middle */
+        .footer-middle ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            .footer-middle ul li {
+                margin: 10px 0;
+            }
+
+                .footer-middle ul li a {
+                    color: white;
+                    text-decoration: none;
+                    font-size: 1rem;
+                    transition: color 0.3s;
+                }
+
+                    .footer-middle ul li a:hover {
+                        color: #4CAF50;
+                    }
+
+        /* Footer Right */
+        .footer-right {
+            display: flex;
+            justify-content: center;
+        }
+
+        .social-icons {
+            list-style: none;
+            padding: 0;
+            display: flex;
+        }
+
+            .social-icons li {
+                margin: 0 10px;
+            }
+
+            .social-icons .social-icon img {
+                width: 30px;
+                height: 30px;
+                transition: transform 0.3s;
+            }
+
+            .social-icons .social-icon:hover img {
+                transform: scale(1.1);
+            }
+
     </style>
 </head>
 
@@ -90,6 +164,43 @@
             </p>
         </div>
     </div>
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Konya Yeni Nesil Halk Kütüphanesi</h3>
+                <p>&copy; 2025. Tüm hakları saklıdır.</p>
+            </div>
+            <div class="footer-middle">
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">İletişim</a></li>
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                    <li><a href="#">KVKK Metni</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <ul class="social-icons">
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=38159&format=png&color=000000" alt="">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=6Fsj3rv2DCmG&format=png&color=000000"
+                                 alt="Twitter">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=32292&format=png&color=000000"
+                                 alt="Instagram">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

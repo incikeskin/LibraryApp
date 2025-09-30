@@ -9,5 +9,6 @@ namespace DataAccessLayer.Abstract
 {
     public interface IBookLoanDal: IGenericDal<BookLoan>
     {
+        List<BookLoan> GetBookLoansWithBookAndWriter();
     }
 }

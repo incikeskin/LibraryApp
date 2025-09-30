@@ -12,50 +12,108 @@
     font-weight: 400; /* Normal ağırlık */
     font-style: normal;
 }
-.navbar.custom-navbar {
+.custom-navbar {
     background: linear-gradient(to right, #3B1209, #5a1d12); /* Yumuşak renk geçişi */
     min-height: 5rem;
-    padding: 1rem 2rem; /* Daha dengeli iç boşluk */
+    padding: 3rem; /* Daha dengeli iç boşluk */
     position: sticky; /* Sayfanın üst kısmına sabitler */
     top: 0; /* Sayfa kaydırıldıkça navbar en üstte kalsın */
     width: 100%;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Hafif gölge efekti */
     z-index: 100;
-    margin-top: 20px; /* Üst boşluk miktarını ayarlayın */
+    margin-top: 1.2rem;
+}
+
+.nav-item {
+    margin: 1rem;
+    padding-left: 1.2rem;
+}
+
+.custom-navbar .navbar-nav .nav-link {
+    color: rgb(220, 200, 150) !important; /* Yazı rengini beyaz yap */
+}
+
+.custom-navbar .logo_text {
     color: rgb(220, 200, 150);
 }
+
+.navbar-nav .nav-link:hover {
+    color: rgb(219, 210, 193); /* Hover rengini zorla uygula */
+    font-size: 1.2rem; /* Yazıyı büyüt */
+    transition: all 0.3s ease-in-out; /* Yumuşak geçiş efekti */
+}
+
+.nav_icons {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
 .class1 {
     background-color: rgb(220, 200, 150);
 }
-.book-image {
-    width: 30%;
-    padding: 1.2rem;
-    border: 1rem;
+.book-img img {
+    max-height: 285px; /* Yüksekliği sınırlarsın */
+    width: auto;
+    object-fit: contain;
 }
+
 
 .book-card {
+    background-color: rgb(224, 211, 180);
+    border-radius: 2rem;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;  /* İçeriği sola hizalar */
-    border-radius: 3rem;
-    background-color: rgb(224, 211, 180);
-    width: 50%;
-    height: auto;
-    padding: 2rem;
-}
-
-.star {
-    font-size: 30px;
-    color: #ddd; /* Boş yıldız rengi */
-    cursor: pointer;
-}
-
-.star:hover, .star.selected {
-    color: gold; /* Seçili yıldız rengi */
-}
-
-.book-rating .stars {
-    display: flex;
     justify-content: center;
-    gap: 5px;
 }
+
+.book-image {
+    width: 33%;
+    object-fit: cover; /* Görselin taşmaması için */
+    border-radius: 1rem;
+}
+.custom-align-card {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (min-width: 768px) {
+    .custom-align-card {
+        width: 83.33%; /* col-md-10 eşdeğeri */
+    }
+}
+
+.card-body .basliklar {
+    color: #5a1d12;
+}
+
+/* Yıldızların genel stili */
+.star {
+    font-size: 2rem;
+    display: inline-block;
+    position: relative;
+    color: #ccc; /* Boş yıldızın rengi */
+}
+
+    /* Tam dolu yıldız */
+    .star.filled {
+        color: #f39c12; /* Dolu yıldızın rengi */
+    }
+
+    /* Yarım yıldız:
+   - Base rengini gri yapıyoruz
+   - ::before ile soldan %50 altın overlay */
+    .star.half {
+        color: #ccc; /* Base gri */
+    }
+
+        .star.half::before {
+            content: '★';
+            color: #f39c12; /* Overlay altın */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            overflow: hidden;
+        }
+

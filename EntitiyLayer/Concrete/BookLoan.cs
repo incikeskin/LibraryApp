@@ -15,6 +15,8 @@ namespace EntitiyLayer.Concrete
         public int BookId { get; set; }
         public Book Book { get; set; }
 
+        public int WriterID { get; set; }
+        public Writers Writer { get; set; }
         public DateTime LoanTime { get; set; }
         public DateTime ReturnTime { get; set; }
     }

@@ -1,0 +1,318 @@
+﻿@using EntitiyLayer.Concrete
+@model List<Book>
+@{
+    Layout = null;
+}
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .custom-navbar {
+            background: #2C3E50;
+            /* Yumuşak renk geçişi */
+            min-height: 5rem;
+            padding: 1rem 2rem;
+            /* Daha dengeli iç boşluk */
+            position: sticky;
+            /* Sayfanın üst kısmına sabitler */
+            top: 0;
+            /* Sayfa kaydırıldıkça navbar en üstte kalsın */
+            width: 100%;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            /* Hafif gölge efekti */
+            z-index: 100;
+            margin-top: 20px;
+            /* Üst boşluk miktarını ayarlayın */
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem; /* Resim ve link arasındaki boşluk */
+        }
+
+        .nav_icons {
+            width: 1.2rem; /* İkonun boyutunu ayarlayabilirsiniz */
+            height: auto;
+        }
+
+        .nav-link {
+            font-size: 1.2rem;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .nav-link:hover {
+                color: #F5F5F5; /* Hover etkisi */
+            }
+        .playfair-display-header {
+            font-family: "Playfair Display", serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            /* Kalın yazı */
+            font-style: normal;
+        }
+
+        /* Eğer normal ağırlık istiyorsan, font-weight'i 400 yapabilirsin */
+        .playfair-display-body {
+            font-optical-sizing: auto;
+            font-weight: 400;
+            /* Normal ağırlık */
+            font-style: normal;
+        }
+
+        .text {
+            color: rgb(220, 200, 150);
+        }
+
+        body {
+            background-color: #F5F5F5;
+        }
+        .onemli {
+            color:red;
+        }
+        .baslik {
+            color: #F8F9FA;
+        }
+
+        /* Footer Genel Stil */
+        #footer {
+            margin-top: 2rem;
+            background-color: #2C3E50;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer Left */
+        .footer-left h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .footer-left p {
+            font-size: 1rem;
+        }
+
+        /* Footer Middle */
+        .footer-middle ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            .footer-middle ul li {
+                margin: 10px 0;
+            }
+
+                .footer-middle ul li a {
+                    color: white;
+                    text-decoration: none;
+                    font-size: 1rem;
+                    transition: color 0.3s;
+                }
+
+                    .footer-middle ul li a:hover {
+                        color: #4CAF50;
+                    }
+
+        /* Footer Right */
+        .footer-right {
+            display: flex;
+            justify-content: center;
+        }
+
+        .social-icons {
+            list-style: none;
+            padding: 0;
+            display: flex;
+        }
+
+            .social-icons li {
+                margin: 0 10px;
+            }
+
+            .social-icons .social-icon img {
+                width: 30px;
+                height: 30px;
+                transition: transform 0.3s;
+            }
+
+            .social-icons .social-icon:hover img {
+                transform: scale(1.1);
+            }
+
+        .kitaplar-wrapper {
+            display: flex !important;
+            justify-content: center; /* Ortaya hizala */
+            gap: 13rem; /* Aradaki mesafeyi küçülttük */
+            flex-wrap: nowrap; /* veya wrap */
+            width: 100%;
+        }
+
+
+        .kitaplar-column {
+            flex: 1;
+            max-width: 350px; /* Genişliği biraz düşürdük */
+            background: #fdfdfd;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+            .kitaplar-column h3 {
+                font-size: 18px;
+                margin-bottom: 10px;
+                color: #333;
+            }
+
+            .kitaplar-column table {
+                width: 100%;
+                font-size: 14px;
+                border-collapse: collapse;
+            }
+
+            .kitaplar-column th,
+            .kitaplar-column td {
+                padding: 6px 10px;
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+
+            .kitaplar-column th {
+                background-color: #f3f3f3;
+                font-weight: 600;
+                color: #444;
+            }
+
+        
+
+    </style>
+</head>
+
+<body class="playfair-display-header">
+    <nav class="custom-navbar">
+        <h1 class="text text-center baslik">Kontrol Paneline Hoşgeldiniz!</h1>
+        <div class="nav-content">
+            <img src="https://img.icons8.com/?size=100&id=98956&format=png&color=000000" alt="" class="nav_icons">
+            <a class="nav-link active" href="@Url.Action("Index", "Default")">Anasayfa</a>
+        </div>
+        
+    </nav>
+    <div class="container mt-5 text-center">
+        <h3 class="onemli ">Önemli Duyuru!</h3>
+        <p>Toplantılar Her Hafta Cuma Günü 13.30da SalonA'da yapılacaktır.</p>
+        <p>Teknik Arızalar İçin: 0555 555 5555</p>
+        <hr> <!-- Ayırıcı çizgi -->
+        <section id="populer-kitaplar" class="mb-5">
+            @{
+                var mostReadBooks = ViewBag.MostReadBooks as List<Book>;
+                var leastReadBooks = ViewBag.LeastReadBooks as List<Book>;
+            }
+
+            <div class="kitaplar-wrapper">
+                <div class="kitaplar-column">
+                    <h3 style="color: #FFD700;">📚 En Çok Beğenilen Kitaplar</h3>
+                    <table>
+                        <thead>
+                            <tr><th style="font-style: italic; font-weight: lighter;">Kitap Adı</th><th style="font-style: italic; font-weight: lighter;">Rating Puanı</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var book in mostReadBooks)
+                            {
+                                <tr><td>@book.Title</td><td>@book.Rating</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="kitaplar-column">
+                    <h3 style="color: #FFD700;">📚 En Az Beğenilen Kitaplar</h3>
+                    <table>
+                        <thead>
+                            <tr><th style="font-style: italic; font-weight: lighter;">Kitap Adı</th><th style="font-style: italic; font-weight: lighter;">Rating Puanı</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var book in leastReadBooks)
+                            {
+                                <tr><td>@book.Title</td><td>@book.Rating</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <h3 class="mt-4">Yapmak İstediğiniz İşlemi Seçiniz:</h3>
+        <div class="list-group mt-3">
+            <a href="@Url.Action("Index", "KullaniciIslem")" class="list-group-item list-group-item-action">Kullanıcı İşlemleri</a>
+            <a href="@Url.Action("Index", "KitapEkle")" class="list-group-item list-group-item-action">Kitap İşlemleri</a>
+            <a href="@Url.Action("Index", "KitapGuncelle")" class="list-group-item list-group-item-action">Kitap Teslim İşlemleri</a>
+            <a href="@Url.Action("Index", "KitapOduncVer")" class="list-group-item list-group-item-action">Ödünç Verme İşlemleri</a>
+            <a href="@Url.Action("Index", "Yorum")" class="list-group-item list-group-item-action">Yorum İşlemleri</a>
+            
+        </div>
+    </div>
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Konya Yeni Nesil Halk Kütüphanesi</h3>
+                <p>&copy; 2025. Tüm hakları saklıdır.</p>
+            </div>
+            <div class="footer-middle">
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">İletişim</a></li>
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                    <li><a href="#">KVKK Metni</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <ul class="social-icons">
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=38159&format=png&color=000000" alt="">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=6Fsj3rv2DCmG&format=png&color=000000"
+                                 alt="Twitter">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="social-icon">
+                            <img src="https://img.icons8.com/?size=100&id=32292&format=png&color=000000"
+                                 alt="Instagram">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

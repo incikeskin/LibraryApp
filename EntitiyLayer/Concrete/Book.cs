@@ -21,7 +21,7 @@ namespace EntitiyLayer.Concrete
         public double Rating { get; set; }
         public string ImgUrl { get; set; }
 
-        public Category Cateory { get; set; }
+        public Category Category { get; set; }
 
 
     }

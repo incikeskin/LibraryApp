@@ -9,5 +9,6 @@ namespace BusinessLayer.Abstract
 {
     public interface IBookLoanService: IGenericService<BookLoan>
     {
+        List<BookLoan> GetBookLoansWithBookAndWriter();
     }
 }

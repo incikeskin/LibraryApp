@@ -86,7 +86,7 @@ body {
     color: white; /* Yazı rengini beyaz yap */
     text-align: center;
     margin: 3rem;
-    padding: 6.5rem 0; /* Header yüksekliği */
+    padding: 5rem 0; /* Header yüksekliği */
 }
 
 .custom-header .text-center{

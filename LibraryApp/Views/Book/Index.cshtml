@@ -1,4 +1,6 @@
-﻿
+﻿@using EntitiyLayer.Concrete
+@model EntitiyLayer.Concrete.Book
+
 @{
     Layout = null;
 }
@@ -17,46 +19,160 @@
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
           rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.6/css/star-rating.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.6/themes/krajee-svg/theme.min.css" rel="stylesheet">
+
 
 </head>
 
 <body class="playfair-display-header class1">
 
-    <nav class="navbar custom-navbar">
-        <h1 style="font-size:2.3rem;">Kitap Detayı</h1>
+    <nav class="navbar navbar-expand-lg custom-navbar glitters">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://img.icons8.com/?size=100&id=12300&format=png&color=000000" alt="Kitap İkonu"
+                     width="50">
+
+                <p class="logo_text mb-0 dancing-script-body">Kitap Detayı</p>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-flex align-items-center">
+                        <img src="https://img.icons8.com/?size=100&id=98956&format=png&color=000000" alt=""
+                             class="nav_icons">
+                        <a class="nav-link active" href="@Url.Action("Index", "Default")">Anasayfa</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
     </nav>
 
     <main>
         <section class="book-detail py-5">
             <div class="container">
-                <div class="row justify-content-center">
+                <div class="row justify-content-center align-items-stretch">
                     <!-- Fotoğraf kısmı -->
-                    <div class="col-md-4 book-img">
+                    <div class="col-md-4 book-img h-100">
                         <div class="card m-2 p-2">
-                            <img src="~/libFront/dune.jpg" alt="Kitap 3" class="img-fluid card-img-top">
+                            <img src="@Model.ImgUrl" alt="Kitap 3" class="img-fluid card-img-top">
                         </div>
                     </div>
                     <!-- Kitap bilgileri kısmı -->
-                    <div class="col-md-8">
-                        <div class="book-card card shadow-sm">
+                    <div class="col-md-8 h-100">
+                        <div class="book-card card shadow-sm m-2 p-2">
                             <div class="card-body">
-                                <h3 class="h4 card-title text-center">Kitap Adı 3</h3>
-                                <p class="book-author text-muted">Yazar: Emily Brown</p>
-                                <p class="book-description">Müsait olacağı tarih: 20.04.2025</p>
+                                <h3 class="h4 card-title text-center basliklar"> <em>@Model.Title</em> </h3>
+                                <p class="book-author"> <b class="basliklar">Yazar:</b> @Model.Author</p>
+                                <p class="book-description"> <b class="basliklar">Müsaitlik Durumu:</b> @ViewBag.IsAvailable</p>
+                                <p class="book-description"> <b class="basliklar">Müsait olacağı tarih:</b> @ViewBag.ReturnDate</p>
+                                <p class="book-description"> <b class="basliklar">Kitap Açıklama:</b> Dune, Frank Herbert’in kaleme aldığı, çöl gezegeni Arrakis’te geçen epik bir bilim kurgu romanıdır. Siyasi entrikalar, kehanetler ve çetin hayatta kalma mücadeleleriyle örülü bu eser, güç, inanç ve çevre temalarını derinlemesine işler.</p>
 
                                 <!-- Puanlama kısmı -->
                                 <div class="book-rating">
-                                    <div class="stars text-center">
-                                        <span class="star" data-value="1">&#9733;</span>
-                                        <span class="star" data-value="2">&#9733;</span>
-                                        <span class="star" data-value="3">&#9733;</span>
-                                        <span class="star" data-value="4">&#9733;</span>
-                                        <span class="star" data-value="5">&#9733;</span>
+                                    <div class="book-rating text-center">
+                                        <div id="stars">
+                                            <span class="star" data-value="1">&#9733;</span>
+                                            <span class="star" data-value="2">&#9733;</span>
+                                            <span class="star" data-value="3">&#9733;</span>
+                                            <span class="star" data-value="4">&#9733;</span>
+                                            <span class="star" data-value="5">&#9733;</span>
+                                        </div>
+                                        <p class="mt-2">Puan: <span id="current-rating">@ViewBag.Rating</span>/5</p>
                                     </div>
-                                    <p class="text-center mt-2">Puan: <span id="current-rating">4.5</span>/5</p>
                                 </div>
 
+                     
+
                                 <!-- Diğer kitap detayları burada yer alabilir -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yorum ekleme formu -->
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-12">
+                        <div class="card shadow-sm p-3">
+                            <div class="card-body">
+                                <h5 class="basliklar">Yeni Yorum Yaz</h5>
+
+                                @if (TempData["CommentError"] != null)
+                                {
+                                    <div class="alert alert-danger">@TempData["CommentError"]</div>
+                                }
+                                @if (TempData["CommentSuccess"] != null)
+                                {
+                                    <div class="alert alert-success">@TempData["CommentSuccess"]</div>
+                                }
+
+                                <form asp-action="AddComment" method="post">
+                                    <input type="hidden" name="bookId" value="@ViewBag.ReviewId" />
+
+                                    <div class="mb-3">
+                                        <label for="content" class="form-label">Yorumunuz</label>
+                                        <textarea id="content"
+                                                  name="content"
+                                                  class="form-control"
+                                                  rows="3"
+                                                  required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="rating" class="form-label">Kitabı Puanlayın</label>
+                                        <select id="rating" name="rating" class="form-select" required>
+                                            <option value="">Seçiniz</option>
+                                            <option value="1">1 - Çok Kötü</option>
+                                            <option value="2">2 - Kötü</option>
+                                            <option value="3">3 - Orta</option>
+                                            <option value="4">4 - İyi</option>
+                                            <option value="5">5 - Harika</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Yorumu Gönder</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Kısım: Yorumlar -->
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-12 ">
+                        <div class="card shadow-sm p-3">
+                            <div class="card-body">
+                                <h4 class="card-title basliklar">Kitap Yorumları</h4>
+
+                                @if (ViewBag.Comments != null && ((List<Comment>)ViewBag.Comments).Count > 0)
+                                {
+                                    <ul class="list-group">
+                                        @foreach (var comment in (List<Comment>)ViewBag.Comments)
+                                        {
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <br>@comment.Content
+                                                    <br />
+                                                    <small class="text-muted">@comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                                                </div>
+                                                
+                                                <form asp-action="Update" method="post" class="m-0">
+                                                    <input type="hidden" name="id" value="@comment.CommentID" />
+                                                    <input type="hidden" name="bookId" value="@Model.BookID" />
+                                                    <button type="submit" class="btn btn-warning btn-sm">Şikayet et</button>
+                                                </form>
+                                                
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <p class="text-muted">Bu kitap için henüz yorum yapılmamış.</p>
+                                }
                             </div>
                         </div>
                     </div>
@@ -71,24 +187,31 @@
             <p class="mb-0">&copy; 2025 Kitap Sayfası. Tüm hakları saklıdır.</p>
         </div>
     </footer>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        document.querySelectorAll('.star').forEach(star => {
-            star.addEventListener('click', function() {
-                const rating = this.getAttribute('data-value');
-                document.getElementById('current-rating').textContent = rating; // Puanı günceller
-                // Yıldızları yeniden seçmek için:
-                document.querySelectorAll('.star').forEach(star => {
-                    star.classList.remove('selected');
-                });
-                // Seçilen yıldızları işaretler
-                for (let i = 0; i < rating; i++) {
-                    document.querySelectorAll('.star')[i].classList.add('selected');
+                $(document).ready(function () {
+            var rating = parseFloat("@ViewBag.Rating".replace(',', '.')); // Backend'den gelen puan
+
+            // Yıldızları boyama işlemi
+            $('#stars .star').each(function () {
+                var starValue = $(this).data('value'); // Yıldızın değeri
+                if (starValue <= rating) {
+                    $(this).addClass('filled'); // Eğer puan yıldızdan büyükse, yıldızı dolu yap
+                } else if (starValue - 0.5 <= rating) {
+                    $(this).addClass('half'); // Yarı yıldız
                 }
             });
         });
+
     </script>
 
+
+
+
     <!-- Bootstrap JS -->
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.6/js/star-rating.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

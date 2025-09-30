@@ -18,6 +18,10 @@ namespace BusinessLayer.Concrete
         {
             _bookLoanDal = bookLoanDal;
         }
+        public List<BookLoan> GetBookLoansWithBookAndWriter()
+        {
+            return _bookLoanDal.GetBookLoansWithBookAndWriter();
+        }
 
         public void TAdd(BookLoan t)
         {

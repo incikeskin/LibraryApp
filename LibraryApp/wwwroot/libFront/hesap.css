@@ -30,6 +30,32 @@
     color: rgb(220, 200, 150);
 }
 
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem; /* Resim ve link arasındaki boşluk */
+}
+
+.nav_icons {
+    width: 1.2rem; /* İkonun boyutunu ayarlayabilirsiniz */
+    height: auto;
+}
+
+.nav-link {
+    font-size: 1.2rem;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .nav-link:hover {
+        color: #F5F5F5; /* Hover etkisi */
+    }
+
+.text-danger {
+    color:red;
+}
+
 .baslik {
     font-size: 1.5rem;
     font-weight: bold;
@@ -76,3 +102,75 @@ button {
 .card p, .card ul {
     font-size: 1rem;
 }
+/* Footer Genel Stil */
+#footer {
+    background: linear-gradient(to right, #3B1209, #5a1d12);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Footer Left */
+.footer-left h3 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.footer-left p {
+    font-size: 1rem;
+}
+
+/* Footer Middle */
+.footer-middle ul {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-middle ul li {
+        margin: 10px 0;
+    }
+
+        .footer-middle ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+            .footer-middle ul li a:hover {
+                color: #4CAF50;
+            }
+
+/* Footer Right */
+.footer-right {
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+    .social-icons li {
+        margin: 0 10px;
+    }
+
+    .social-icons .social-icon img {
+        width: 30px;
+        height: 30px;
+        transition: transform 0.3s;
+    }
+
+    .social-icons .social-icon:hover img {
+        transform: scale(1.1);
+    }

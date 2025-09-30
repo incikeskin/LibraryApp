@@ -19,6 +19,9 @@ namespace DataAccessLayer.Concrete
         public DbSet<BookLoan> BookLoans { get; set; }
         public DbSet<BookReview> BookReviews { get; set; }
         public DbSet<Category> Categorys { get; set; }
-        
+        public DbSet<Writers> Writerses { get; set; }
+
+        public DbSet<Comment> Comments { get; set; }
+
     }
 }

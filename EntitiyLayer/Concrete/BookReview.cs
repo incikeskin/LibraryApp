@@ -14,5 +14,7 @@ namespace EntitiyLayer.Concrete
         public int BookID { get; set; }
         public Book Book { get; set; }
         public double Rating { get; set; }
+
+        public ICollection<Comment> Comments { get; set; }
     }
 }
